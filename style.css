@@ -95,7 +95,7 @@ select option{color:#000}
 .ok{text-align:center;padding:10vh 0}.ok h2{font-size:clamp(3.4rem,10vw,9rem);line-height:1}.ok p{font-size:1.5rem;margin:1rem 0}.ok .ref{font-family:'Reem Kufi';font-size:3rem;color:var(--sand);direction:ltr;margin:1rem 0 2rem}
 @media(max-width:860px){
 .nav{padding:14px 5vw}.nav nav{gap:1.1rem;font-size:.9rem}.logo{font-size:1.7rem}
-.surf{grid-template-columns:1fr;align-content:center;padding-top:14vh;gap:0}.surf .ph{max-width:78vw;order:2;margin-top:-4vh}
+.surf{grid-template-columns:1fr;align-content:center;padding-top:14vh;gap:0}.surf .ph{max-width:74vw;order:2;margin-top:3vh}.surf p{margin-top:5rem}
 .st{grid-template-columns:1fr;gap:0;padding:11vh 7vw 17vh;align-content:center}.st .ph,.st.b .ph{order:0;max-width:88vw}.st .tx{margin-top:-8vw}
 .num{font-size:60vw;top:36%}.st.a .num,.st.b .num{left:auto;right:-6vw}
 .hud{gap:3.5vw;padding:10px 4vw 14px;justify-content:space-between}.hd b{font-size:2.5rem}.hm.ht,.hm.hp{display:none}.hm.air{min-width:3.6rem}.hb{padding:.7rem 1.1rem;font-size:.95rem}
