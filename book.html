@@ -1,0 +1,94 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="extras3.css"><title>احجز | شِعاب — طلب غطسة أو كورس</title><meta name="description" content="احجز غطستك أو كورسك في دقيقة: اختار الرحلة، اكتب بياناتك، واستلم رقم طلب فوري."><meta property="og:title" content="احجز | شِعاب — طلب غطسة أو كورس"><meta property="og:description" content="احجز غطستك أو كورسك في دقيقة: اختار الرحلة، اكتب بياناتك، واستلم رقم طلب فوري."><meta property="og:type" content="website"><meta name="theme-color" content="#0b2b33"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2b33'/%3E%3Cpath d='M3 20c3-3 6-3 9 0s6 3 9 0 6-3 8 0' stroke='%23e8d9a8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M3 26c3-3 6-3 9 0s6 3 9 0 6-3 8 0' stroke='%230e5a63' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='10' r='3.4' fill='%23f0b59a'/%3E%3C/svg%3E"><link rel="preload" as="image" href="img/boat.jpg"></head><body><header id="hdr"></header>
+<div class="phero" style="height:44vh;min-height:320px"><div class="bg" style="background-image:url(img/clown.jpg)"></div><div class="in"><span class="mono" style="color:var(--sand)">REQUEST</span><h1 class="ser">قول لنا إمتى</h1><p>ابعت طلبك وهنرد عليك للتأكيد.</p></div></div>
+<div class="sec"><div class="split" style="align-items:start"><form class="form" id="fm"><label>الاسم<input name="name" required></label><div class="g2"><label>رقم الموبايل<input name="phone" required inputmode="tel"><small class="err" id="phe"></small></label><label>عدد الأشخاص<input name="n" type="number" min="1" max="12" value="2" required></label></div><div class="g2"><label>الرحلة<select name="trip" id="ts"></select></label><label>التاريخ المناسب<input name="date" type="date" required></label></div><label>مستوى الغوص<select name="lvl"><option>لم أغطس قبل</option><option>غواص مبتدئ</option><option>غواص معتمد</option><option>متقدم</option></select></label><label>ملاحظات<textarea name="note" rows="3"></textarea></label><div class="sum" id="sm"></div><button class="btn b1" type="submit">ابعت الطلب</button></form><div><div class="pv" id="pv"><div class="pv-im" id="pvi"></div><div class="pv-bd"><span class="mono k" id="pvk"></span><h3 class="ser" id="pvt"></h3><p id="pvd" style="font-size:14px;line-height:1.9"></p><div class="meta" id="pvm"></div></div></div><div id="res"></div></div></div></div>
+<div class="sec" style="padding-top:0"><span class="mono k">FAQ</span><h2 class="h ser rv">أسئلة بتتسأل كتير</h2><p class="lead">إجابات سريعة، والتفاصيل النهائية بتتأكد من المركز.</p><div class="faq2">
+<details class="rv"><summary>لازم أعرف أعوم عشان أغطس؟</summary><p>لتجربة أول غطسة والسنوركلينج مش شرط تكون سباح ممتاز؛ المهم تكون مرتاح في المية، والمدرب معاك طول الوقت.</p></details>
+<details class="rv"><summary>المعدات متضمنة في السعر؟</summary><p>المعدات الأساسية متضمنة في العروض المعروضة. لو عندك عدتك الشخصية ممكن تجيبها عادي.</p></details>
+<details class="rv"><summary>من أي سن ممكن يغطس؟</summary><p>البرامج التدريبية عادة بتبدأ من سن معينة حسب نوع البرنامج. اسأل في الملاحظات ونرد عليك بالتفاصيل.</p></details>
+<details class="rv"><summary>لو ظروفي اتغيرت بعد الطلب؟</summary><p>طلبك مش حجز نهائي ولا فيه دفع. بعد ما المركز يتواصل معاك، ممكن تعديل الموعد أو الإلغاء حسب سياسة المركز.</p></details>
+<details class="rv"><summary>فيه تصوير تحت المية؟</summary><p>في رحلات بيكون فيها تصوير اختياري. اذكر في الملاحظات إنك مهتم ونظبطها معاك.</p></details>
+</div></div><div class="sec" style="padding-top:0"><span class="mono k">SOUVENIR</span><h2 class="h ser rv">بطاقة غواص</h2><p class="lead">اكتب اسمك وحمّل بطاقتك التذكارية بصيغة PNG. تذكار تصميمي، مش شهادة ولا إثبات مستوى.</p><div class="idw rv"><canvas id="idc" width="900" height="540"></canvas><div class="form"><label>الاسم على البطاقة<input id="idn" maxlength="24" placeholder="اسمك"></label><label>اللقب<select id="idl"><option>غواص جديد</option><option>صديق الشعاب</option><option>حارس السلاحف</option><option>مستكشف الحطام</option></select></label><button class="btn b1" id="idg" style="background:var(--ink);color:#fff">حدّث البطاقة</button> <button class="btn b1" id="idd" style="background:var(--teal);color:#fff">حمّل PNG</button></div></div></div><div class="sec" style="padding-top:0"><a class="btn b1" href="dash.html" style="background:var(--teal);color:#fff;margin-bottom:20px">شوف لوحتك</a><br><br><span class="mono k">PRE-DIVE</span><h2 class="h ser rv">قائمة الأمان قبل الغطسة</h2><p class="lead">عادات بسيطة بتتأكد منها قبل أي نزلة. علّم عليها قبل ما تنزل — القائمة مش بديل عن بريفنج المدرب.</p><div id="ckw" class="rv"></div></div>
+<div class="sec" style="padding-top:0"><span class="mono k">GUIDED DIVE</span><h2 class="h ser rv">جرّب غطسة موجهة.</h2><p class="lead">دقيقتين على اليابسة: بريفنج، نزول، وقت تحت المية، وطلوع — وبعدها الغطسة بتتسجل في سجلك تلقائياً. تجربة تعريفية، مش تدريب حقيقي.</p><button class="btn b1 rv" id="gdstart" style="background:var(--ink);color:#fff">ابدأ الغطسة الموجهة</button></div>
+<div id="gdov" aria-hidden="true"><div class="gdb"><div class="gdph" id="gdp"></div><div class="gdd" id="gddepth">٠ م</div><h3 class="ser" id="gdt"></h3><p id="gdx"></p><div class="gdbar"><i id="gdprog"></i></div><button class="btn b1" id="gdnext">يلا</button><div class="gdlog" id="gdlog"></div></div></div>
+<footer id="ftr"></footer><script src="data.js"></script><script src="app.js"></script>
+<script>
+ts.innerHTML=SHEAB.trips.map(t=>'<option value="'+t.id+'">'+t.t+'</option>').join('');
+const p=new URLSearchParams(location.search).get('trip');if(p)ts.value=p;
+const d=new Date();d.setDate(d.getDate()+7);fm.date.min=new Date().toISOString().slice(0,10);fm.date.value=d.toISOString().slice(0,10);
+function pv(){const t=SHEAB.trips.find(x=>x.id===ts.value);pvi.style.backgroundImage='url(img/'+t.img+'.jpg)';pvk.textContent=t.lvl;pvt.textContent=t.t;pvd.textContent=t.d;pvm.innerHTML='<span>'+t.depth+'</span><span>'+t.dur+'</span><span>'+money(t.price)+' (مثال)</span>'}
+function sum(){const t=SHEAB.trips.find(x=>x.id===ts.value),n=+fm.n.value||1;sm.innerHTML='تقدير تقريبي: <b>'+money(t.price*n)+'</b> لعدد '+n.toLocaleString('ar-EG')+'<br><small>('+t.lvl+' · '+t.depth+' · '+t.dur+') السعر مثال، والتأكيد النهائي من المركز.</small>'}
+fm.oninput=()=>{sum();pv()};sum();pv();
+fm.onsubmit=e=>{e.preventDefault();const t=SHEAB.trips.find(x=>x.id===ts.value);
+ const ph=fm.phone.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\s-]/g,''),pe=document.getElementById('phe');
+if(ph!==fm.phone.value.trim())fm.phone.value=ph;
+ if(!/^01[0125]\d{8}$/.test(ph)){pe.textContent='رقم الموبايل مش مظبوط: ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015';fm.phone.focus();return}
+ pe.textContent='';fm.phone.value=ph;
+ if(t.k==='certified'&&fm.lvl.value.startsWith('لم')){if(!confirm('الرحلة دي للغواصين المعتمدين فقط. تكمل الطلب ونرتب لك مسار تدريب أولاً؟'))return}
+ const ref='SH-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ const r={ref,at:new Date().toISOString(),status:'جديد',trip:t.t,total:t.price*(+fm.n.value||1)};['name','phone','n','date','lvl','note'].forEach(k=>r[k]=fm[k].value);
+ const a=JSON.parse(localStorage.getItem('sheab_req')||'[]');a.unshift(r);localStorage.setItem('sheab_req',JSON.stringify(a));
+ fm.style.display='none';
+const WA='201508723611'; // رقم المركز (نموذجي — يتغيّر من هنا)
+const lines=['طلب حجز جديد — شِعاب','رقم الطلب: '+ref,'الاسم: '+fm.name.value,'الموبايل: '+fm.phone.value,'الرحلة: '+t.t,'التاريخ: '+fm.date.value,'عدد الأشخاص: '+(+(fm.n.value||1)),'المستوى: '+fm.lvl.value];
+if(fm.note.value.trim())lines.push('ملاحظات: '+fm.note.value.trim());
+const msg=lines.join('\n');
+const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+const mail='mailto:?subject='+encodeURIComponent('طلب حجز '+ref)+'&body='+encodeURIComponent(msg);
+res.innerHTML='<div class="ok ticket"><span class="mono k">REQUEST SAVED</span><h2 class="ser" style="font-size:34px">استلمنا طلبك</h2><div class="ref">'+ref+'</div><div class="stamp">RECEIVED</div><hr><p><b>'+t.t+'</b><br>'+fm.date.value+' · '+(+(fm.n.value||1)).toLocaleString('ar-EG')+' أشخاص</p><hr><p class="lead">الطلب محفوظ في متصفحك بمرجع واضح. عشان يوصل للمركز فعلاً: ابعته بضغطة على واتساب أو إيميل — الرسالة جاهزة بكل التفاصيل.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><a class="btn b1" style="background:#128c4a;color:#fff" href="'+wa+'" target="_blank" rel="noopener">ابعته على واتساب</a><a class="btn b2" href="'+mail+'">ابعته إيميل</a><button class="btn b2" id="cpmsg">انسخ التفاصيل</button></div><p class="lead" id="cps" style="display:none;color:var(--teal);font-weight:700">اتنسخت ✓</p><br><a class="btn b2" href="admin.html">شوف في لوحة الطلبات</a> <button class="btn b2" onclick="print()">اطبع التذكرة</button></div>';
+document.getElementById('cpmsg').onclick=()=>{const done=()=>{const c=document.getElementById('cps');c.style.display='block';setTimeout(()=>c.style.display='none',1800)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()});else{const ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}};
+window.__bookmsg=msg;window.__bookwa=wa;
+scrollTo({top:0,behavior:'smooth'})};
+
+// v12 diver card
+(function(){const cv=document.getElementById('idc');if(!cv)return;const c=cv.getContext('2d');
+if(!document.getElementById('idl').dataset.per){const per=localStorage.getItem('sheab-persona');if(per){const sel=document.getElementById('idl');sel.dataset.per='1';if(![...sel.options].some(o=>o.value===per)){const o=document.createElement('option');o.value=per;o.textContent=per+' (شخصيتك من الكويز)';sel.prepend(o)}sel.value=per}}
+function draw(){const nm=(document.getElementById('idn').value.trim()||'غواص شِعاب'),lv=document.getElementById('idl').value;
+const g=c.createLinearGradient(0,0,0,540);g.addColorStop(0,'#0e5a63');g.addColorStop(1,'#071a22');c.fillStyle=g;c.fillRect(0,0,900,540);
+c.strokeStyle='#e8d9a8';c.lineWidth=3;c.strokeRect(26,26,848,488);
+c.fillStyle='#e8d9a8';c.font='700 26px Tahoma';c.textAlign='right';c.fillText('SHEAB DIVE CENTRE',850,80);
+c.fillStyle='rgba(255,255,255,.55)';c.font='16px monospace';c.textAlign='left';c.fillText('RED SEA · SOUVENIR CARD',50,80);
+c.fillStyle='#fff';c.font='700 60px Tahoma';c.textAlign='right';c.fillText(nm,850,240);
+c.fillStyle='#e8d9a8';c.font='700 34px Tahoma';c.fillText(lv,850,310);
+for(let i=0;i<14;i++){c.beginPath();c.arc(80+i*22,420+Math.sin(i)*8,6,0,7);c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;c.stroke()}
+try{const lg=JSON.parse(localStorage.getItem('sheab-log')||'[]');if(lg.length){c.fillStyle='rgba(255,255,255,.75)';c.font='700 20px Tahoma';c.textAlign='left';c.fillText('غطسات في السجل: '+lg.length,50,470)}}catch(e){}
+c.fillStyle='rgba(255,255,255,.5)';c.font='15px monospace';c.textAlign='left';c.fillText('SOUVENIR · NOT A CERTIFICATION',50,490);
+c.save();c.translate(790,430);c.rotate(-.12);c.strokeStyle='#e8d9a8';c.lineWidth=2;c.strokeRect(-90,-40,180,80);c.fillStyle='#e8d9a8';c.font='700 22px Tahoma';c.textAlign='center';c.fillText('شِعاب',0,8);c.restore()}
+idg.onclick=draw;idn.oninput=draw;idl.onchange=draw;/* persona applies once */
+idd.onclick=()=>{const l=document.createElement('a');l.download='sheab-card.png';l.href=cv.toDataURL('image/png');l.click()};
+draw()})();
+</script><script>
+// v21 pre-dive checklist
+(function(){const w=document.getElementById('ckw');if(!w)return;
+const IT=[['الأسطوانة اتفحصت ومربوطة','الضغط كامل، والصمام مفتوح للآخر وراجع لنص لفة'],['جهاز التنفس بيشتغل','نفس تجريبي مرتين — كل مرة نفس عادي'],['الوزن مناسب','مايل تطفو على مستوى العين مع أسطوانة شبه فاضية'],['الرفيق متفق معاك','إشارات وإجراءات الطوارئ متفق عليها قبل النزول'],['الكمبيوتر/العداد شغال','البطارية كاملة والإعدادات مضبوطة'],['الخطة واضحة','أقصى عمق، اتجاه الرحلة، ووقت الخروج'],['الطقس والبحر مناسبين','الريح والموج والرؤية في حدود التدريب'],['مفيش احتقان أو زكام','أذن وأنف سالكين — الزكام = إلغاء'],['الشمس والحماية','مية كفاية، واقي شمس آمن للشعاب'],['المعدات الاحتياطية جاهزة','كشاف وشمعة احتياطية لو غطسة ليلية']];
+const K='sheab-ck';let st=JSON.parse(localStorage.getItem(K)||'{}');
+w.innerHTML='<div class="ckp"><div class="ring" style="--p:0"><i>٠٪</i></div><b id="ckt"></b></div>'+IT.map((x,i)=>'<label class="ck" data-i="'+i+'"><input type="checkbox"'+(st[i]?' checked':'')+'><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span></label>').join('');
+function draw(){const n=Object.keys(st).filter(k=>st[k]).length,p=Math.round(n/IT.length*100);
+w.querySelector('.ring').style.setProperty('--p',p);w.querySelector('.ring i').textContent=p.toLocaleString('ar-EG')+'٪';
+w.querySelector('#ckt').textContent=n===IT.length?'جاهز للنزول. غطسة سعيدة!':n.toLocaleString('ar-EG')+' من '+IT.length.toLocaleString('ar-EG')+' — كمّل الباقي قبل ما تنزل';
+w.querySelectorAll('.ck').forEach(el=>el.classList.toggle('on',!!st[el.dataset.i]))}
+w.addEventListener('change',e=>{const el=e.target.closest('.ck');if(!el)return;st[el.dataset.i]=e.target.checked;localStorage.setItem(K,JSON.stringify(st));draw()});
+draw()})();
+</script><script>
+// v24 guided dive
+(function(){const ov=document.getElementById('gdov');if(!ov)return;
+const PH=[['BRIEF','البريفنج','قبل أي نزلة: نفس هادي، إشارات متفق عليها، وخطة واضحة. خد نفس عميق — شهيق ٤ ثواني، زفير ٤.'],
+['DESCEND','النزول','بتنزل بهدوء مع الرفيق. متعجلش — بتعادل ضغط ودنك كل متر.'],
+['BOTTOM','وقت تحت المية','خلّي بالك من نفسك ومن حواليك. غطسة هادية أطول من غطسة سريعة.'],
+['ASCEND','الطلوع','اطلع ببطء — أسرع من فقاعاتك ممنوع. وقفة أمان قبل السطح.']];
+let ph=0,timer=null,secs=0;
+const K='sheab-log';
+function render(){const P=PH[ph];
+gdp.textContent=P[0];gdt.textContent=P[1];gdx.textContent=P[2];gdprog.style.width=((ph+1)/PH.length*100)+'%';
+gddepth.textContent=(ph===0?0:ph===1?6:ph===2?18:9).toLocaleString('ar-EG')+' م';
+gdnext.textContent=ph===3?'سجّل الغطسة':'يلا';
+gdlog.textContent=ph===2?'الوقت تحت المية: '+secs.toLocaleString('ar-EG')+' ثانية':'';
+if(ph===2){clearInterval(timer);timer=setInterval(()=>{secs++;gdlog.textContent='الوقت تحت المية: '+secs.toLocaleString('ar-EG')+' ثانية'},1000)}else clearInterval(timer)}
+gdstart.onclick=()=>{ph=0;secs=0;ov.classList.add('on');ov.setAttribute('aria-hidden','false');render()};
+gdnext.onclick=()=>{if(ph<3){ph++;render();return}
+clearInterval(timer);ov.classList.remove('on');ov.setAttribute('aria-hidden','true');
+try{const a=JSON.parse(localStorage.getItem(K)||'[]');a.unshift({site:'غطسة موجهة',d:18,t:Math.max(1,Math.round(secs/60)),date:new Date().toISOString().slice(0,10)});localStorage.setItem(K,JSON.stringify(a.slice(0,50)))}catch(e){}
+const ok=document.createElement('div');ok.style.cssText='position:fixed;bottom:26px;inset-inline-start:50%;transform:translateX(50%);background:var(--teal);color:#fff;padding:14px 22px;font:700 14px Tahoma;z-index:700;border-radius:30px';
+ok.textContent='اتسجلت في سجل الغطسات: ١٨ متر · '+secs.toLocaleString('ar-EG')+' ثانية';document.body.appendChild(ok);setTimeout(()=>ok.remove(),4200)};
+ov.onclick=e=>{if(e.target===ov){clearInterval(timer);ov.classList.remove('on')}}})();
+</script><script src="extras.js"></script></body></html>

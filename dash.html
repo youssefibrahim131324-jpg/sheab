@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="extras3.css"><title>لوحتي | شِعاب</title><meta name="description" content="لوحة الغواص الشخصية: غطساتك، عمقك، تقدمك في المسار، وشخصيتك — كل حاجة محفوظة في متصفحك."><meta property="og:title" content="لوحتي | شِعاب"><meta property="og:description" content="لوحة الغواص الشخصية: غطساتك، عمقك، تقدمك في المسار، وشخصيتك."><meta name="theme-color" content="#0b2b33"></head><body><header id="hdr"></header>
+<div class="phero"><div class="bg" style="background-image:url(img/reef.jpg)"></div><div class="in"><span class="mono" style="color:var(--sand)">MY DIVE DESK</span><h1 class="ser">لوحتك يا غواص.</h1><p>كل حاجة سجلتها في الموقع في مكان واحد — محفوظة في متصفحك بس، مفيش حساب ولا مزامنة.</p></div></div>
+<div class="demo">البيانات دي جاية من سجل غطساتك ومسار كورساتك المحفوظين في متصفحك.</div>
+<div class="sec"><div class="dash">
+<div class="dcard dbig"><span class="mono k">DIVES</span><div class="dnum" id="d1">٠</div><small>غطسة مسجلة</small></div>
+<div class="dcard"><span class="mono k">BOTTOM TIME</span><div class="dnum" id="d2">٠</div><small>دقيقة تحت المية</small></div>
+<div class="dcard"><span class="mono k">MAX DEPTH</span><div class="dnum" id="d3">٠</div><small>أقصى عمق (متر)</small></div>
+<div class="dcard"><span class="mono k">PATH</span><div class="dnum" id="d4">٠٪</div><small>من مسار الكورسات</small></div>
+<div class="dcard"><span class="mono k">PERSONA</span><div class="dper" id="d5">لسه</div><small>شخصيتك من الكويز</small></div>
+<div class="dcard"><span class="mono k">PRE-DIVE</span><div class="dnum" id="d6">٠٪</div><small>من قائمة الأمان</small></div>
+<div class="dcard dwide"><span class="mono k">DEPTH PROFILE</span><h4 class="ser" style="margin:6px 0 4px">مخطط أعماقك</h4><canvas id="dchart" width="900" height="240"></canvas><div id="dempty" class="lead" style="display:none">لسه مفيش غطسات. <a href="book.html" style="color:var(--teal);font-weight:700">ابدأ غطسة موجهة</a> أو سجّل غطسة من اليوميات.</div></div>
+<div class="dcard dwide"><span class="mono k">NEXT STEP</span><div id="dnext" style="font-size:17px;line-height:1.9;margin-top:8px"></div></div>
+</div></div>
+<footer id="ftr"></footer><script src="data.js"></script><script src="app.js"></script>
+<script>
+(function(){
+const log=JSON.parse(localStorage.getItem('sheab-log')||'[]');
+const path=JSON.parse(localStorage.getItem('sheab-path')||'[]');
+const ck=JSON.parse(localStorage.getItem('sheab-ck')||'{}');
+const per=localStorage.getItem('sheab-persona');
+const n=x=>x.toLocaleString('ar-EG');
+document.getElementById('d1').textContent=n(log.length);
+document.getElementById('d2').textContent=n(log.reduce((s,x)=>s+ +x.t,0));
+document.getElementById('d3').textContent=n(log.length?Math.max.apply(null,log.map(x=>+x.d)):0);
+document.getElementById('d4').textContent=n(Math.round(path.length/SHEAB.courses.length*100))+'٪';
+document.getElementById('d5').textContent=per||'لسه';
+document.getElementById('d6').textContent=n(Math.round(Object.keys(ck).filter(k=>ck[k]).length/10*100))+'٪';
+const c=document.getElementById('dchart').getContext('2d'),W=900,H=240;
+c.clearRect(0,0,W,H);
+if(log.length){const mx=Math.max(40,Math.max.apply(null,log.map(x=>+x.d)));
+const a=log.slice(0,14).reverse();const bw=W/a.length;
+c.strokeStyle='rgba(7,26,34,.15)';[0,.5,1].forEach(f=>{c.beginPath();c.moveTo(0,H-20-f*(H-50));c.lineTo(W,H-20-f*(H-50));c.stroke()});
+a.forEach((x,i)=>{const h=(x.d/mx)*(H-60);c.fillStyle='#0e5a63';c.fillRect(i*bw+bw*.18,H-20-h,bw*.64,h);
+c.fillStyle='#072f3b';c.font='700 12px Tahoma';c.textAlign='center';c.fillText(x.d.toLocaleString('ar-EG')+'م',i*bw+bw/2,H-26-h)});
+c.fillStyle='#4a5f64';c.font='11px Tahoma';c.textAlign='center';
+a.forEach((x,i)=>{c.fillText(x.date.slice(5),i*bw+bw/2,H-4)})}
+else document.getElementById('dempty').style.display='block';
+const nx=SHEAB.courses.find(x=>!path.includes(x.t));
+document.getElementById('dnext').innerHTML=log.length===0?'<b>ابدأ غطسة موجهة</b> — دقيقتين وهتلاقي أول سطر في سجلك. <a href="book.html" style="color:var(--teal)">يلا</a>':
+(nx?'الخطوة الجاية في المسار: <b>'+nx.t+'</b> — <a href="courses.html" style="color:var(--teal)">شوف الكورسات</a>':'خلصت المسار كله 🎉 — <a href="journal.html" style="color:var(--teal)">دوّن آخر غطسة</a>');
+})();
+</script><script src="extras.js"></script></body></html>

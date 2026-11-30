@@ -1,0 +1,52 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="extras3.css"><title>الكورسات | شِعاب — من Discover للإنقاذ</title><meta name="description" content="مسار تدريب غوص واضح: Discover، Open Water، Advanced، Rescue — بخطوات ومتتبع تقدم."><meta property="og:title" content="الكورسات | شِعاب — من Discover للإنقاذ"><meta property="og:description" content="مسار تدريب غوص واضح: Discover، Open Water، Advanced، Rescue — بخطوات ومتتبع تقدم."><meta property="og:type" content="website"><meta name="theme-color" content="#0b2b33"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2b33'/%3E%3Cpath d='M3 20c3-3 6-3 9 0s6 3 9 0 6-3 8 0' stroke='%23e8d9a8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M3 26c3-3 6-3 9 0s6 3 9 0 6-3 8 0' stroke='%230e5a63' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='10' r='3.4' fill='%23f0b59a'/%3E%3C/svg%3E"><link rel="preload" as="image" href="img/diver.jpg"></head><body><header id="hdr"></header>
+<div class="phero"><div class="bg" style="background-image:url(img/diver.jpg)"></div><div class="in"><span class="mono" style="color:var(--sand)">COURSES</span><h1 class="ser">اتعلم تغطس صح</h1><p>مسار واضح من التجربة الأولى لحد الإنقاذ، بالتدريج.</p></div></div>
+
+<div class="sec"><span class="mono k">PATH</span><div id="pbar" style="margin:16px 0 30px"></div><div class="stair" id="st"></div><div class="tl" id="tl"></div><br><br><a class="btn b1" href="book.html" style="background:var(--ink);color:#fff">اسأل عن كورس</a></div>
+<div class="band" style="background-image:url(img/boat.jpg)"><div class="in rv"><h2 class="h ser" style="color:#fff">التدريب بيبدأ على اليابسة.</h2><p class="lead" style="color:#fff;opacity:.9">نظري، ثم تدريب في ماية ضحلة، ثم البحر المفتوح. كل مرحلة بتخلص قبل اللي بعدها.</p></div></div>
+<div class="sec"><span class="mono k">AIR MATH</span><h2 class="h ser rv">حاسبة الهواء التوضيحية</h2><p class="lead">حساب مبسط بيفهمك ليه العمق بيخلّص الهواء أسرع. <b>للتوضيح فقط — التخطيط الحقيقي للغطسة بيتعمل في الكورس بجداول وأجهزة.</b></p><div class="airc rv"><div><label style="display:block;font-weight:700;margin-bottom:8px">العمق: <span id="acdv">١٨</span> متر</label><input type="range" class="rng" id="acd" min="5" max="40" value="18"><br><br><label style="display:block;font-weight:700;margin-bottom:8px">المدة: <span id="actv">٣٠</span> دقيقة</label><input type="range" class="rng" id="act" min="10" max="60" value="30" step="5"></div><div class="airout"><div class="n" id="acn">٠</div><div>بار تقريباً من أسطوانة ٢٠٠</div><div class="bar"><i id="acb"></i></div><small class="mono" style="color:var(--teal)">ILLUSTRATIVE ONLY · NOT FOR DIVE PLANNING</small></div></div></div>
+<div class="sec" style="padding-top:0"><span class="mono k">SIGNALS</span><h2 class="h ser rv">اختبر إشاراتك</h2><p class="lead">تحت المية بنتكلم بإيدينا. اقرا الوصف واختار الإشارة الصح.</p><div class="qbox rv" style="background:#fff;border:1px solid rgba(7,26,34,.14);max-width:760px;padding:36px"><div class="qstep ser" id="sgq" style="font-size:24px;margin-bottom:18px"></div><div class="sig" id="sgo"></div><div class="sigsc" id="sgs"></div></div></div>
+<section id="gear"><span class="mono k" style="color:var(--sand)">GEAR ROOM</span><h2 class="h ser" style="color:#fff">غرفة المعدات.</h2><p class="lead" style="color:#fff;opacity:.8">دوس على أي قطعة تعرف وظيفتها — كل قطعة في غطستك ليها سبب.</p><div class="gwrap2" id="gw"></div><div class="ginfo" id="gi"><p>اختار قطعة من فوق.</p></div></section>
+<footer id="ftr"></footer><script src="data.js"></script><script src="app.js"></script>
+<script>tl.classList.add('rv');const path=JSON.parse(localStorage.getItem('sheab-path')||'[]');
+tl.innerHTML=SHEAB.courses.map(c=>'<div class="r rv"><i>'+c.n+'</i><h4 class="ser">'+c.t+' <small style="font-size:14px;color:#4a5f64">'+c.a+'</small></h4><p>'+c.d+'</p><b>'+c.days+'</b><br><label class="pchk"><input type="checkbox" data-c="'+c.t+'"'+(path.includes(c.t)?' checked':'')+'> خلصت المرحلة دي</label></div>').join('');rv();
+function pathDraw(){const done=SHEAB.courses.filter(x=>path.includes(x.t)).length;const nx=SHEAB.courses.find(x=>!path.includes(x.t));
+document.getElementById('pbar').innerHTML='<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>مسارك: خلصت '+done.toLocaleString('ar-EG')+' من '+SHEAB.courses.length.toLocaleString('ar-EG')+'</b><span>'+(nx?'الخطوة الجاية: <b>'+nx.t+'</b>':'كملت المسار كله — مبروك!')+'</span></div><div style="height:6px;background:rgba(7,26,34,.12);margin-top:10px"><i style="display:block;height:100%;width:'+(done/SHEAB.courses.length*100)+'%;background:var(--teal);transition:width .5s"></i></div>'}
+tl.addEventListener('change',e=>{const cb=e.target.closest('input[type=checkbox]');if(!cb)return;const t=cb.dataset.c;const i=path.indexOf(t);if(cb.checked&&i<0)path.push(t);if(!cb.checked&&i>=0)path.splice(i,1);localStorage.setItem('sheab-path',JSON.stringify(path));pathDraw()});
+pathDraw();
+st.innerHTML=SHEAB.courses.map((c,i)=>'<div style="height:'+(26+i*(74/Math.max(1,SHEAB.courses.length-1)))+'%" data-i="'+i+'">'+c.t+'</div>').join('');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){st.classList.add('go')}}),{threshold:.3}).observe(st);if(/all=1|flat=1/.test(location.search))st.classList.add('go');
+document.querySelectorAll('.tl .r').forEach((r,i)=>{r.onmouseenter=()=>{document.querySelectorAll('.stair div').forEach((d,j)=>d.classList.toggle('on',i===j));document.querySelectorAll('.tl .r').forEach((x,j)=>x.classList.toggle('on',i===j))}});
+
+// v14 air calc
+(function(){function f(){const d=+acd.value,t=+act.value;acdv.textContent=d.toLocaleString('ar-EG');actv.textContent=t.toLocaleString('ar-EG');
+const bar=Math.round(12*(1+d/10)*t/12);acn.textContent=bar.toLocaleString('ar-EG');acb.style.width=Math.min(100,bar/200*100)+'%'}
+acd.oninput=f;act.oninput=f;f()})();
+// v14 signals quiz
+(function(){const S=[['👌','تمام، كل حاجة كويسة'],['👍','أنا طالع فوق'],['👎','أنا نازل تحت'],['✋','قف، في مشكلة'],['✊','الهواء قرب يخلص']];
+let i=0,score=0;
+function ask(){if(i>=S.length){sgq.textContent='خلصت! نتيجتك '+score.toLocaleString('ar-EG')+' من '+S.length.toLocaleString('ar-EG');sgo.innerHTML='<button style="grid-column:1/-1;font-size:18px;padding:16px" id="sgr">العب تاني</button>';document.getElementById('sgr').onclick=()=>{i=0;score=0;ask()};return}
+const cur=S[i],others=S.filter((_,x)=>x!==i).sort(()=>Math.random()-.5).slice(0,2);
+const opts=others.concat([cur]).sort(()=>Math.random()-.5);
+sgq.textContent=cur[1];sgs.textContent='سؤال '+(i+1).toLocaleString('ar-EG')+' / '+S.length.toLocaleString('ar-EG')+' · نقطتك '+score.toLocaleString('ar-EG');
+sgo.innerHTML=opts.map(o=>'<button data-v="'+o[0]+'">'+o[0]+'</button>').join('')}
+sgo.onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;
+if(b.dataset.v===S[i][1-1+0]||b.dataset.v===S[i][0]){score++;b.classList.add('ok')}else{b.classList.add('no');sgo.querySelectorAll('button').forEach(x=>{if(x.dataset.v===S[i][0])x.classList.add('ok')})}
+sgo.querySelectorAll('button').forEach(x=>x.dataset.v='');i++;setTimeout(ask,900)};
+ask()})();
+</script><script>
+// v29 gear room
+(function(){const w=document.getElementById('gw');if(!w)return;
+const G=[
+{n:'الأسطوانة',d:'بتشيل الهواء المضغوط — ٢٠٠ بار في الغالب. بتتفحص قبل كل نزلة، والصمام بيتفتح للآخر ويرجع نص لفة.',svg:'<rect x="18" y="6" width="18" height="42" rx="9" fill="#8fa6ad"/><rect x="25" y="2" width="4" height="6" fill="#e8d9a8"/><rect x="20" y="20" width="14" height="3" fill="#0e5a63"/>'},
+{n:'المنظّم',d:'بيحوّل هواء الأسطوانة لضغط تتنفسه بسهولة، وبيفصل هواء الطوارئ لو الرفيق محتاج.',svg:'<circle cx="27" cy="22" r="11" fill="none" stroke="#e8d9a8" stroke-width="4"/><rect x="24" y="33" width="6" height="16" fill="#8fa6ad"/>'},
+{n:'الـ BCD',d:'سترة الطفو — بتثبتك على السطح وبتساعدك تتحكم في طفوك تحت المية.',svg:'<path d="M20,8 h14 v10 q10,4 10,16 v10 h-8 v-8 h-18 v8 h-8 v-10 q0,-12 10,-16z" fill="#0e5a63"/>'},
+{n:'الكمبيوتر',d:'بيحسب عمقك ووقتك وبيحذرك قبل ما تقرب من الحدود — ساعتك تحت المية.',svg:'<rect x="14" y="10" width="26" height="20" rx="4" fill="#072f3b" stroke="#e8d9a8" stroke-width="2"/><rect x="18" y="14" width="18" height="12" fill="#7fe3d3"/><rect x="16" y="30" width="22" height="16" rx="3" fill="#8fa6ad"/>'},
+{n:'البدلة',d:'بتحافظ على حرارتك — المية بتسحب الحرارة أسرع ٢٥ مرة من الهوا.',svg:'<path d="M22,6 h10 l4,6 v12 h-4 v26 h-6 v-20 h-2 v20 h-6 v-26 h-4 v-12z" fill="#1d2b33" stroke="#e8d9a8" stroke-width="1.5"/>'},
+{n:'الزعانف',d:'بتحوّل حركة رجليك لدفع هادي وفعال — بتحركك من غير ما تلمس الشعاب.',svg:'<path d="M22,6 l6,0 q6,14 12,30 q-8,8 -18,4 q2,-18 0,-34z" fill="#e8d9a8"/><path d="M34,6 l6,0 q2,16 -2,30 q-6,2 -8,-2 q6,-14 4,-28z" fill="#0e5a63"/>'}];
+w.innerHTML=G.map((g,i)=>'<div class="gitem" data-i="'+i+'"><svg viewBox="0 0 54 54">'+g.svg+'</svg><b>'+g.n+'</b></div>').join('');
+const info=document.getElementById('gi');
+w.addEventListener('click',e=>{const it=e.target.closest('.gitem');if(!it)return;
+w.querySelectorAll('.gitem').forEach(x=>x.classList.remove('on'));it.classList.add('on');
+const g=G[+it.dataset.i];info.innerHTML='<h4 class="ser">'+g.n+'</h4><p>'+g.d+'</p>'})})();
+</script>
+<script src="extras.js"></script></body></html>
