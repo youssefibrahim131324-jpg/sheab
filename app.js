@@ -88,10 +88,58 @@ let phs=[];
 function loop(){
  const y=scrollY,dy=y-lastY;lastY=y;vel+=(dy-vel)*.2;
  dT=depthAt(y);dD+=(dT-dD)*.09;
- if(Math.abs(dD-dPrev)>.001||Math.abs(dy)>0||true){paint(dD,dy);hudCta(dD);dPrev=dD}
+ if(Math.abs(dD-dPrev)>.001||Math.abs(dy)>0||true){paint(dD,dy);hudCta(dD);deco(dD);audioUpdate(dD,dy);dPrev=dD}
  const vh=innerHeight;for(const el of phs){const r=el.parentElement.getBoundingClientRect();const c=(r.top+r.height/2-vh/2)/vh;if(Math.abs(c)<1.6)el.style.transform=`translateY(${(c*-70).toFixed(1)}px)`}
  requestAnimationFrame(loop)}
 addEventListener('mousemove',e=>{const s=document.documentElement.style;s.setProperty('--mx',(e.clientX/innerWidth-.5)*2);s.setProperty('--my',(e.clientY/innerHeight-.5)*2)});
+
+
+/* ---------- decompression (Buhlmann ZHL-16C N2, GF high 0.85) ---------- */
+const HT=[5,8,12.5,18.5,27,38.3,54.3,77,109,146,187,239,305,390,498,635],
+ ZA=[1.1696,1,.8618,.7562,.62,.5043,.441,.4,.375,.35,.3295,.3065,.2835,.261,.248,.2327],
+ ZB=[.5578,.6514,.7222,.7825,.8126,.8434,.8693,.891,.9092,.9222,.9319,.9403,.9477,.9544,.9602,.9653];
+const PS=1.013,WV=.0627,P0=(PS-WV)*.79,GF=.85;
+let tis=HT.map(()=>P0),diveMin=0;
+const Msurf=i=>PS+GF*(PS/ZB[i]+ZA[i]-PS);
+function step(d,dtMin){const pa=(PS+d/10-WV)*.79;for(let i=0;i<16;i++)tis[i]=pa+(tis[i]-pa)*Math.exp(-Math.LN2/HT[i]*dtMin)}
+function ndl(d){const pa=(PS+d/10-WV)*.79;let best=Infinity;
+ for(let i=0;i<16;i++){const M=Msurf(i);if(tis[i]>=M){best=0;break}if(pa>M){const t=-Math.log((M-pa)/(tis[i]-pa))/(Math.LN2/HT[i]);if(t<best)best=t}}return best}
+function pgroup(){let g=0;for(let i=0;i<16;i++){const M=Msurf(i);g=Math.max(g,(tis[i]-P0)/(M-P0))}return String.fromCharCode(65+Math.min(25,Math.max(0,Math.floor(g*26))))}
+const SIM=20;let lastT=performance.now(),decoAcc=0;
+function deco(d){const now=performance.now(),dt=Math.min(.25,(now-lastT)/1000);lastT=now;
+ step(d,dt*SIM/60);if(d>.5)diveMin+=dt*SIM/60;decoAcc+=dt;
+ if(decoAcc>.3){decoAcc=0;const n=ndl(d),w=$('#ndw');
+  $('#hn').textContent=n===Infinity||n>99?'٩٩+':ar(Math.floor(n));$('#hg').textContent=pgroup();
+  w.classList.toggle('w',n<=5&&n>0);w.classList.toggle('x',n<=0)}}
+window.__sheabDeco={ndl,pgroup,step,reset:()=>{tis=HT.map(()=>P0)},get tis(){return tis}};
+
+/* ---------- underwater sound (Web Audio, no files) ---------- */
+let AC=null,AU={},soundOn=localStorage.getItem('sheab-snd')==='1';
+function audioInit(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();
+ const len=AC.sampleRate*4,buf=AC.createBuffer(1,len,AC.sampleRate),ch=buf.getChannelData(0);let last=0;
+ for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;ch[i]=last*3.5}
+ const src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+ AU.lp=AC.createBiquadFilter();AU.lp.type='lowpass';AU.lp.frequency.value=4000;AU.lp.Q.value=.7;
+ AU.hp=AC.createBiquadFilter();AU.hp.type='highpass';AU.hp.frequency.value=300;
+ AU.g=AC.createGain();AU.g.gain.value=0;
+ src.connect(AU.hp).connect(AU.lp).connect(AU.g).connect(AC.destination);src.start();
+ AU.lfo=AC.createOscillator();AU.lfo.frequency.value=.18;AU.lfoG=AC.createGain();AU.lfoG.gain.value=500;AU.lfo.connect(AU.lfoG).connect(AU.lp.frequency);AU.lfo.start();
+ AU.sub=AC.createOscillator();AU.sub.type='sine';AU.sub.frequency.value=52;AU.sg=AC.createGain();AU.sg.gain.value=0;AU.sub.connect(AU.sg).connect(AC.destination);AU.sub.start();
+}
+function blip(d){if(!AC||!soundOn)return;const o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=Math.max(500,3000-d*90);
+ const t=AC.currentTime,b=500+Math.random()*700;o.frequency.setValueAtTime(b,t);o.frequency.exponentialRampToValueAtTime(b*2.2,t+.09);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05*(1-d/40),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);
+ o.connect(g).connect(f).connect(AC.destination);o.start(t);o.stop(t+.14)}
+function audioUpdate(d,dy){if(!AC)return;const t=AC.currentTime,k=d/30;
+ const on=soundOn?1:0;
+ AU.lp.frequency.setTargetAtTime(4200-k*3750,t,.3);AU.lfoG.gain.setTargetAtTime(500*(1-k*.85),t,.5);AU.lfo.frequency.setTargetAtTime(.2-k*.12,t,.5);
+ AU.hp.frequency.setTargetAtTime(380-k*300,t,.4);
+ AU.g.gain.setTargetAtTime(on*(.16+k*.18+Math.min(.1,Math.abs(dy)*.004)),t,.25);
+ AU.sg.gain.setTargetAtTime(on*k*.09,t,.5);
+ if(on&&Math.abs(dy)>6&&Math.random()<.05)blip(d)}
+function setSound(v,save=true){soundOn=v;if(save)localStorage.setItem('sheab-snd',v?'1':'0');const b=$('#snd');b.textContent='الصوت: '+(v?'شغّال':'مكتوم');b.setAttribute('aria-pressed',v)}
+$('#snd').onclick=()=>{audioInit();if(AC.state==='suspended')AC.resume();setSound(!soundOn)};
+setSound(false,false);
+addEventListener('pointerdown',()=>{if(localStorage.getItem('sheab-snd')==='1'&&!AC){audioInit();AC.resume();setSound(true)}},{once:true});
 
 /* ---------- router ---------- */
 const app=$('#app');let io;
