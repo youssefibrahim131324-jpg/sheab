@@ -9,7 +9,7 @@
 <script>
 const cd=document.getElementById('cd');
 function draw(k){const L=SHEAB.trips.filter(t=>k==='all'||t.k===k);document.getElementById('fc').textContent=L.length.toLocaleString('ar-EG')+' رحلات';cd.innerHTML=L.map(tripCard).join('');rv();cd.querySelectorAll('.card').forEach(c=>c.onclick=e=>{if(e.target.closest('a'))return;open(c.dataset.id)});cd.querySelectorAll('.card').forEach(c=>{c.onmouseenter=()=>hl(c.dataset.id,1);c.onmouseleave=()=>hl(c.dataset.id,0)})}
-function open(id){const t=SHEAB.trips.find(x=>x.id===id);mp.style.backgroundImage='url(img/'+t.img+'.jpg)';mt.textContent=t.t;mdd.textContent=t.d;mk2.textContent=t.lvl;mm.innerHTML='العمق: <b>'+t.depth+'</b><br>المدة: <b>'+t.dur+'</b><br>السعر: <b>'+money(t.price)+'</b> (مثال)';mb2.href='book.html?trip='+id;md.classList.add('show')}
+function open(id){const t=SHEAB.trips.find(x=>x.id===id);mp.style.backgroundImage='url(img/'+t.img+'.jpg)';mt.textContent=t.t;mdd.textContent=t.d;mk2.textContent=t.lvl;mm.innerHTML='العمق: <b>'+t.depth+'</b><br>المدة: <b>'+t.dur+'</b><br>السعر: <b>'+money(t.price)+'</b>';mb2.href='book.html?trip='+id;md.classList.add('show')}
 mx.onclick=()=>md.classList.remove('show');md.onclick=e=>{if(e.target===md)md.classList.remove('show')};
 
 // v5 trips chart
@@ -19,7 +19,7 @@ function mOf(t){return +t.depth.replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^
 const PTS=SHEAB.trips.map(t=>({t:t,m:mOf(t)}));
 const MXD=Math.max.apply(null,PTS.map(p=>p.m)),MXP=Math.max.apply(null,PTS.map(p=>p.t.price));
 tc.innerHTML='<svg viewBox="0 0 600 270" preserveAspectRatio="xMidYMid meet">'
-+'<line x1="40" y1="215" x2="580" y2="215"/><text class="ax" x="575" y="240" text-anchor="end">العمق (متر)</text><text class="ax" x="34" y="26" text-anchor="start">السعر (مثال)</text>'
++'<line x1="40" y1="215" x2="580" y2="215"/><text class="ax" x="575" y="240" text-anchor="end">العمق (متر)</text><text class="ax" x="34" y="26" text-anchor="start">السعر</text>'
 +PTS.map(p=>{const x=(40+p.m/MXD*530).toFixed(1),y=(215-p.t.price/MXP*175).toFixed(1);return '<g class="pt" data-id="'+p.t.id+'"><circle cx="'+x+'" cy="'+y+'" r="9"/><text x="'+x+'" y="'+(y-30)+'">'+p.t.t+'</text><text class="sub" x="'+x+'" y="'+(y-16)+'">'+money(p.t.price)+' · '+p.t.dur+'</text></g>'}).join('')+'</svg>';
 function hl(id,on){const c=cd.querySelector('[data-id="'+id+'"]');if(c)c.classList.toggle('hl',!!on);const g=tc.querySelector('[data-id="'+id+'"]');if(g)g.classList.toggle('on',!!on)}
 tc.querySelectorAll('.pt').forEach(g=>{g.onmouseenter=()=>hl(g.dataset.id,1);g.onmouseleave=()=>hl(g.dataset.id,0);g.onclick=()=>open(g.dataset.id)});
@@ -32,7 +32,7 @@ let cmp=[];
 function cmpInit(){cd.querySelectorAll('.card').forEach(c=>{if(c.querySelector('.cmpt'))return;c.style.position='relative';const b=document.createElement('button');b.className='cmpt'+(cmp.includes(c.dataset.id)?' on':'');b.textContent=cmp.includes(c.dataset.id)?'✓ بتتقارن':'+ قارن';b.onclick=e=>{e.stopPropagation();toggleCmp(c.dataset.id)};c.appendChild(b)})}
 function toggleCmp(id){if(cmp.includes(id))cmp=cmp.filter(x=>x!==id);else{if(cmp.length===2)cmp.shift();cmp.push(id)}renderCmp();cmpInit()}
 function renderCmp(){const bar=document.getElementById('cmp');if(!cmp.length){bar.style.display='none';return}bar.style.display='flex';const ns=cmp.map(id=>SHEAB.trips.find(t=>t.id===id).t);document.getElementById('cmpn').innerHTML=ns.map(n=>'<b>'+n+'</b>').join(' × ')+(cmp.length<2?' <span style="opacity:.55">اختار رحلة تانية للمقارنة</span>':'');document.getElementById('cmpgo').style.opacity=cmp.length===2?1:.4}
-function fill(i,t){document.getElementById('cp'+i).style.backgroundImage='url(img/'+t.img+'.jpg)';document.getElementById('ct'+i).textContent=t.t;document.getElementById('cr'+i).innerHTML=[['المستوى',t.lvl],['العمق',t.depth],['المدة',t.dur],['السعر',money(t.price)+' (مثال)']].map(r=>'<div class="crow"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');document.getElementById('cb'+i).href='book.html?trip='+t.id}
+function fill(i,t){document.getElementById('cp'+i).style.backgroundImage='url(img/'+t.img+'.jpg)';document.getElementById('ct'+i).textContent=t.t;document.getElementById('cr'+i).innerHTML=[['المستوى',t.lvl],['العمق',t.depth],['المدة',t.dur],['السعر',money(t.price)+'']].map(r=>'<div class="crow"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');document.getElementById('cb'+i).href='book.html?trip='+t.id}
 cmpgo.onclick=()=>{if(cmp.length<2)return;fill(1,SHEAB.trips.find(t=>t.id===cmp[0]));fill(2,SHEAB.trips.find(t=>t.id===cmp[1]));cmpm.classList.add('show')};
 cmx.onclick=()=>cmpm.classList.remove('show');cmpm.onclick=e=>{if(e.target===cmpm)cmpm.classList.remove('show')};
 cmpc.onclick=()=>{cmp=[];renderCmp();cmpInit()};

@@ -18,15 +18,5 @@ sites:[
 {n:'حدائق الأنيمون',z:'متوسط',m:20,d:'جدران شعاب وأسماك مهرج.'},
 {n:'خليج السلاحف',z:'ضحل',m:8,d:'عشب بحري وسلاحف خضراء.'},
 {n:'الحطام',z:'عميق',m:30,d:'حطام سفينة، للمتقدمين فقط.'}
-],
-credits:[
-['Scuba diver with fish - kanagawa (video)','CC BY-SA 4.0 · Nesnad · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Scuba_diver_with_fish_-_kanagawa_-_2025_march_21.webm'],
-['Tropical Fish Banner Fish on Coral Reef (video)','CC BY 3.0 · underwatercam · Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Tropical_Fish_Banner_Fish_on_Coral_Reef.webm'],
-['Coral Reef in the Red Sea','ملكية عامة','https://commons.wikimedia.org/wiki/File:Coral_Reef_in_the_Red_Sea.JPG'],
-['Diver at the Top of The Bells','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Diver_at_the_Top_of_The_Bells.jpg'],
-['Thistlegorm wreck (Тістлегорм лівий борт)','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:%D0%A2%D1%96%D1%81%D1%82%D0%BB%D0%B5%D0%B3%D0%BE%D1%80%D0%BC_%D0%BB%D1%96%D0%B2%D0%B8%D0%B9_%D0%B1%D0%BE%D1%80%D1%82.jpg'],
-['Green sea turtle near Marsa Alam','CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Green_sea_turtle_near_Marsa_Alam.JPG'],
-['Clownfish, Ras Muhammad (DD 35)','CC BY-SA 4.0','https://commons.wikimedia.org'],
-['Lionfish, Red Sea (DD 77)','CC BY-SA 4.0','https://commons.wikimedia.org'],
-['Scuba diving, Hurghada','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Scuba_diving,_Hurghada_(2429618005).jpg']
-]};
+]
+};

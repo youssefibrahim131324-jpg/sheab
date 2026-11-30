@@ -15,8 +15,8 @@
 ts.innerHTML=SHEAB.trips.map(t=>'<option value="'+t.id+'">'+t.t+'</option>').join('');
 const p=new URLSearchParams(location.search).get('trip');if(p)ts.value=p;
 const d=new Date();d.setDate(d.getDate()+7);fm.date.min=new Date().toISOString().slice(0,10);fm.date.value=d.toISOString().slice(0,10);
-function pv(){const t=SHEAB.trips.find(x=>x.id===ts.value);pvi.style.backgroundImage='url(img/'+t.img+'.jpg)';pvk.textContent=t.lvl;pvt.textContent=t.t;pvd.textContent=t.d;pvm.innerHTML='<span>'+t.depth+'</span><span>'+t.dur+'</span><span>'+money(t.price)+' (مثال)</span>'}
-function sum(){const t=SHEAB.trips.find(x=>x.id===ts.value),n=+fm.n.value||1;sm.innerHTML='تقدير تقريبي: <b>'+money(t.price*n)+'</b> لعدد '+n.toLocaleString('ar-EG')+'<br><small>('+t.lvl+' · '+t.depth+' · '+t.dur+') السعر مثال، والتأكيد النهائي من المركز.</small>'}
+function pv(){const t=SHEAB.trips.find(x=>x.id===ts.value);pvi.style.backgroundImage='url(img/'+t.img+'.jpg)';pvk.textContent=t.lvl;pvt.textContent=t.t;pvd.textContent=t.d;pvm.innerHTML='<span>'+t.depth+'</span><span>'+t.dur+'</span><span>'+money(t.price)+'</span>'}
+function sum(){const t=SHEAB.trips.find(x=>x.id===ts.value),n=+fm.n.value||1;sm.innerHTML='تقدير تقريبي: <b>'+money(t.price*n)+'</b> لعدد '+n.toLocaleString('ar-EG')+'<br><small>('+t.lvl+' · '+t.depth+' · '+t.dur+') والتأكيد النهائي من المركز.</small>'}
 fm.oninput=()=>{sum();pv()};sum();pv();
 fm.onsubmit=e=>{e.preventDefault();const t=SHEAB.trips.find(x=>x.id===ts.value);
  const ph=fm.phone.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\s-]/g,''),pe=document.getElementById('phe');

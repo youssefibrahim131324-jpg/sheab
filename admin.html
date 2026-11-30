@@ -1,13 +1,33 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="extras3.css"><title>لوحة الطلبات | شِعاب</title><meta name="description" content="لوحة متابعة طلبات الحجز: بحث، تصفية، وتصدير CSV."><meta property="og:title" content="لوحة الطلبات | شِعاب"><meta property="og:description" content="لوحة متابعة طلبات الحجز: بحث، تصفية، وتصدير CSV."><meta property="og:type" content="website"><meta name="theme-color" content="#0b2b33"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2b33'/%3E%3Cpath d='M3 20c3-3 6-3 9 0s6 3 9 0 6-3 8 0' stroke='%23e8d9a8' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M3 26c3-3 6-3 9 0s6 3 9 0 6-3 8 0' stroke='%230e5a63' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='10' r='3.4' fill='%23f0b59a'/%3E%3C/svg%3E"></head><body style="background:var(--bone)"><header id="hdr"></header>
-<div class="sec" style="padding-top:120px"><span class="mono k">ADMIN · DEMO</span><h2 class="h ser">طلبات الرحلات</h2><p class="lead">بتعرض الطلبات المحفوظة على الجهاز ده، مع بحث وتصفية وتصدير CSV.</p><br><div class="stats" id="st"></div><div class="gwrap"><h3 class="ser">الطلبات حسب الرحلة</h3><div class="gbars" id="gb"></div></div><div style="margin-bottom:14px;max-width:420px"><input id="sq" placeholder="دوّر بالاسم أو الرقم أو المرجع" style="width:100%;font-family:inherit;font-size:15px;padding:12px 16px;border:1px solid rgba(7,26,34,.3);background:#fff"></div><div style="overflow:auto"><table class="ad" id="tb"></table></div><br><button class="btn b1" id="clr" style="background:var(--ink);color:#fff">مسح كل الطلبات</button> <button class="btn b1" id="csv" style="background:var(--teal);color:#fff">تنزيل CSV</button></div>
+<div class="sec" style="padding-top:120px" id="gate"><span class="mono k">ADMIN · SHEAB</span><h2 class="h ser" id="gt">دخول المدير</h2><p class="lead" id="gl">هذه الصفحة لإدارة المركز فقط.</p><div style="max-width:420px;display:grid;gap:10px" id="gf"></div><p id="ge" style="color:#a33d2a;font-weight:700;min-height:20px"></p></div>
+<div class="sec" style="padding-top:120px;display:none" id="panel"><span class="mono k">ADMIN · SHEAB</span><h2 class="h ser">طلبات الرحلات</h2><p class="lead">بتعرض الطلبات المحفوظة على الجهاز ده، مع بحث وتصفية وتصدير CSV.</p><br><div class="stats" id="st"></div><div class="gwrap"><h3 class="ser">الطلبات حسب الرحلة</h3><div class="gbars" id="gb"></div></div><div style="margin-bottom:14px;max-width:420px"><input id="sq" placeholder="دوّر بالاسم أو الرقم أو المرجع" style="width:100%;font-family:inherit;font-size:15px;padding:12px 16px;border:1px solid rgba(7,26,34,.3);background:#fff"></div><div style="overflow:auto"><table class="ad" id="tb"></table></div><br><button class="btn b1" id="clr" style="background:var(--ink);color:#fff">مسح كل الطلبات</button> <button class="btn b1" id="csv" style="background:var(--teal);color:#fff">تنزيل CSV</button> <button class="btn b2" id="out">تسجيل الخروج</button></div>
 <footer id="ftr"></footer><script src="data.js"></script><script src="app.js"></script>
 <script>
+(function(){const AK='sheab_admin',SK='sheab_admin_sess';const gate=document.getElementById('gate'),panel=document.getElementById('panel'),gf=document.getElementById('gf'),gt=document.getElementById('gt'),gl=document.getElementById('gl'),ge=document.getElementById('ge');
+const acc=()=>{try{return JSON.parse(localStorage.getItem(AK)||'null')}catch(e){return null}};
+async function H(salt,p){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'·'+p));return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+const inp=(id,t,ph)=>'<input id="'+id+'" type="'+t+'" placeholder="'+ph+'" style="width:100%;font-family:inherit;font-size:15px;padding:12px 16px;border:1px solid rgba(7,26,34,.3);background:#fff">';
+function open(){gate.style.display='none';panel.style.display='';draw()}
+function setupMode(){gt.textContent='إعداد حساب المدير';gl.textContent='أول تشغيل: أنشئ حساب المدير. من المرة الجاية الدخول باسم المستخدم وكلمة السر بس.';
+gf.innerHTML=inp('an','text','الاسم')+inp('au','text','اسم المستخدم')+inp('ap','password','كلمة السر (٨ حروف أو أكتر)')+inp('ap2','password','تأكيد كلمة السر')+'<button class="btn b1" id="ago" style="background:var(--ink);color:#fff">إنشاء الحساب ودخول</button>';
+document.getElementById('ago').onclick=async()=>{ge.textContent='';const n=an.value.trim(),u=au.value.trim(),p=ap.value,p2=ap2.value;
+if(!n||!u)return ge.textContent='املأ الاسم واسم المستخدم.';
+if(p.length<8)return ge.textContent='كلمة السر لازم تكون ٨ حروف أو أكتر.';
+if(p!==p2)return ge.textContent='تأكيد كلمة السر مش مطابق.';
+const salt=Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(16).padStart(2,'0')).join('');
+const h=await H(salt,p);localStorage.setItem(AK,JSON.stringify({name:n,user:u,salt:salt,hash:h}));sessionStorage.setItem(SK,'1');open()}}
+function loginMode(a){gt.textContent='دخول المدير';gl.textContent='هذه الصفحة لإدارة المركز فقط.';
+gf.innerHTML=inp('au','text','اسم المستخدم')+inp('ap','password','كلمة السر')+'<button class="btn b1" id="ago" style="background:var(--ink);color:#fff">دخول</button>';
+document.getElementById('ago').onclick=async()=>{ge.textContent='';const h=await H(a.salt,ap.value);
+if(au.value.trim()===a.user&&h===a.hash){sessionStorage.setItem(SK,'1');open()}else ge.textContent='اسم المستخدم أو كلمة السر غير صحيحة.'}}
+const a=acc();
+if(a&&sessionStorage.getItem(SK)==='1')open();else if(a)loginMode(a);else setupMode()})();
 function draw(){const a=JSON.parse(localStorage.getItem('sheab_req')||'[]');tb.innerHTML='<tr><th>المرجع</th><th>الاسم</th><th>الرحلة</th><th>التاريخ</th><th>عدد</th><th>الإجمالي</th><th>الحالة</th></tr>'+(a.length?a.map((r,i)=>'<tr><td>'+r.ref+'</td><td>'+esc(r.name)+'<br><small>'+esc(r.phone)+'</small></td><td>'+r.trip+'</td><td>'+r.date+'</td><td>'+r.n+'</td><td>'+money(r.total)+'</td><td><select data-i="'+i+'">'+['جديد','تم التواصل','مؤكد','ملغي'].map(s=>'<option'+(s===r.status?' selected':'')+'>'+s+'</option>').join('')+'</select></td></tr>').join(''):'<tr><td colspan="7">لا توجد طلبات بعد.</td></tr>');stats(a)}
 function stats(a){
 const SS=['جديد','تم التواصل','مؤكد','ملغي'];
 const cnt=SS.map(x=>a.filter(r=>r.status===x).length);
 const tot=a.filter(r=>r.status!=='ملغي').reduce((v,r)=>v+(+r.total||0),0);
-st.innerHTML=SS.map((x,i)=>'<div class="stat"><b data-n="'+cnt[i]+'">٠</b><span>'+x+'</span></div>').join('')+'<div class="stat tot"><b>'+money(tot)+'</b><span>قيمة الطلبات بدون الملغي (مثال)</span></div>';
+st.innerHTML=SS.map((x,i)=>'<div class="stat"><b data-n="'+cnt[i]+'">٠</b><span>'+x+'</span></div>').join('')+'<div class="stat tot"><b>'+money(tot)+'</b><span>قيمة الطلبات بدون الملغي</span></div>';
 st.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n;let t0=null;function u(ts){if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/600);b.textContent=(Math.round(n*p)).toLocaleString('ar-EG');if(p<1)requestAnimationFrame(u)}requestAnimationFrame(u)});
 const by={};a.forEach(r=>{by[r.trip]=(by[r.trip]||0)+1});
 const mx=Math.max.apply(null,[1].concat(Object.keys(by).map(k=>by[k])));
@@ -18,5 +38,5 @@ tb.onchange=e=>{const a=JSON.parse(localStorage.getItem('sheab_req')||'[]');a[e.
 window.__csv=a=>{const H=['ref','name','phone','trip','date','n','total','status'];const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';return '\ufeff'+H.join(',')+'\n'+a.map(r=>H.map(h=>esc(r[h])).join(',')).join('\n')};
 csv.onclick=()=>{const a=JSON.parse(localStorage.getItem('sheab_req')||'[]');const b=new Blob([window.__csv(a)],{type:'text/csv'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='sheab-requests.csv';l.click();URL.revokeObjectURL(u)};
 sq.oninput=()=>{const q=sq.value.trim();tb.querySelectorAll('tr:not(:first-child)').forEach(tr=>{tr.style.display=!q||tr.textContent.includes(q)?'':'none'})};
-clr.onclick=()=>{if(confirm('مسح الكل؟')){localStorage.removeItem('sheab_req');draw()}};draw();
+clr.onclick=()=>{if(confirm('مسح الكل؟')){localStorage.removeItem('sheab_req');draw()}};out.onclick=()=>{sessionStorage.removeItem('sheab_admin_sess');location.reload()};draw();
 </script><script src="extras.js"></script></body></html>
