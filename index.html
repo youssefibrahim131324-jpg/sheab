@@ -1,19 +1,20 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شِعاب | غوص البحر الأحمر</title>
-<meta name="description" content="رحلات غوص وسنوركلينج وكورسات على البحر الأحمر. اختار رحلتك في ٣ خطوات.">
-<meta name="theme-color" content="#02131a">
+<title>شِعاب | الموقع غطسة</title>
+<meta name="description" content="انزل من ٠ لـ ٣٠ متر في البحر الأحمر. كل عمق رحلة، وكل رحلة بتتحجز من المقياس.">
+<meta name="theme-color" content="#0a7fa8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2302131a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23e8d9a8%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head>
 <body>
-<div class="cur" id="cur"></div>
+<div id="sea"></div><div class="rays"></div><div class="rays r2"></div><canvas id="cv"></canvas><div id="vig"></div>
 <div class="veil" id="veil"></div>
-<header class="nav" id="nav">
-  <a class="logo" href="#/">شِعاب</a>
-  <nav id="links"><a href="#/trips">الرحلات</a><a href="#/courses">الدورات</a><a href="#/gallery">المعرض</a><a href="#/book" class="pill mag">احجز</a></nav>
-</header>
-<aside class="depth" id="depth" aria-hidden="true"><span class="dn" id="dn">٠</span><span class="du">م</span><i id="dbar"></i></aside>
+<header class="nav" id="nav"><a class="logo" href="#/">شِعاب</a>
+<nav id="links"><a href="#/trips">الرحلات</a><a href="#/courses">الدورات</a><a href="#/gallery">المعرض</a><a href="#/book">احجز</a></nav></header>
 <main id="app"></main>
-<footer class="foot"><b>شِعاب</b><span>غوص وسنوركلينج على البحر الأحمر</span><span>٧ صباحًا – ٦ مساءً، كل يوم</span></footer>
-<div class="lb" id="lb"></div>
+<div class="hud" id="hud"><div class="hd"><small>العمق</small><b id="hd">٠٫٠</b><u>م</u></div>
+<div class="hm hp"><small>الضغط</small><b id="hp">١٫٠</b><u>بار</u></div>
+<div class="hm air"><small>الهوا</small><b id="ha">٢٠٠</b><u>بار</u><i><s id="hab"></s></i></div>
+<div class="hm ht"><small>الحرارة</small><b id="ht">٢٨</b><u>°</u></div>
+<a class="hb" id="hc" href="#/book">كمّل نزول</a></div>
 <script src="app.js"></script></body></html>
